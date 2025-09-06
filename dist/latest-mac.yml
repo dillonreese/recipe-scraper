@@ -1,0 +1,11 @@
+version: 1.0.0
+files:
+  - url: Recipe-Scraper-1.0.0-arm64-mac.zip
+    sha512: tC2isVn5ZCgBCpSWAugMRYTluN+llZ1p9BXuu/A8shvKAC+D2+ryu5vOfjgUcjbfpfKngYUSkSnHVMCKL/c9wA==
+    size: 85297213
+  - url: Recipe-Scraper-1.0.0-arm64.dmg
+    sha512: /yKjDROHglZksuzcQ8/TcadPFRQE8BIYm+rblwtuoT3SfXLC+EGsy2kwvDSh8hkprwVOt+TxchOMT/5DqClaOg==
+    size: 89527533
+path: Recipe-Scraper-1.0.0-arm64-mac.zip
+sha512: tC2isVn5ZCgBCpSWAugMRYTluN+llZ1p9BXuu/A8shvKAC+D2+ryu5vOfjgUcjbfpfKngYUSkSnHVMCKL/c9wA==
+releaseDate: '2025-09-05T20:58:30.200Z'

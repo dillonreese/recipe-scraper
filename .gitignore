@@ -6,7 +6,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Build outputs
-dist/
 .release/
 .build/
 
@@ -48,23 +47,14 @@ tmp/
 temp/
 
 # Electron build artifacts
-*.exe
-*.dmg
-*.AppImage
-*.blockmap
-*.yml
-*.zip
 .icon-ico/
 mac-arm64/
 win-arm64-unpacked/
 win-unpacked/
 builder-debug.yml
 builder-effective-config.yaml
-latest-mac.yml
-latest.yml
 
 # NPM
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
