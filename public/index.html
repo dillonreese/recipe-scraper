@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Scraper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Consent Modal Dialog -->
+    <div id="consent-modal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Notice</h2>
+            <p>This tool should only be used to scrape websites you own or have explicit permission to scrape. Unauthorized scraping may violate copyright laws, terms of service, and other legal agreements.</p>
+            
+            <p>By using this tool, you confirm that you have the right to scrape the target website.</p>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="consent-checkbox" required>
+                    I confirm that I own the website or have explicit permission to scrape it.
+                </label>
+            </div>
+            
+            <div class="modal-buttons">
+                <button id="accept-consent" class="btn btn-success" disabled>Accept and Continue</button>
+                <button id="decline-consent" class="btn btn-danger">Decline and Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Recipe Scraper</h1>
+            <p>Scrape recipes from your website and save them as markdown files</p>
+        </header>
+
+        <main>
+            <section class="config-section">
+                <h2>Configuration</h2>
+                <form id="config-form">
+                    <div class="form-group">
+                        <label for="siteUrl">Website URL:</label>
+                        <input type="url" id="siteUrl" name="siteUrl" required>
+                    </div>
+                    
+                    <div class="numerical-fields">
+                        <div class="form-group numerical-field">
+                            <label for="maxRecipes">Maximum Recipes:</label>
+                            <input type="number" id="maxRecipes" name="maxRecipes" min="1" max="1000" value="100">
+                        </div>
+                        
+                        <div class="form-group numerical-field">
+                            <label for="delayBetweenRequests">Delay Between Requests (ms):</label>
+                            <input type="number" id="delayBetweenRequests" name="delayBetweenRequests" min="100" max="10000" value="1000">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Configuration</button>
+                    <button id="start-btn" class="btn btn-success" disabled>Start Scraping</button>
+                    <button id="stop-btn" class="btn btn-danger" disabled>Stop Scraping</button>
+                </form>
+            </section>
+
+            <section class="progress-section">
+                <h2>Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">Ready to start</div>
+                </div>
+                
+                <div class="status-messages" id="status-messages">
+                    <!-- Status messages will appear here -->
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>Results</h2>
+                <div class="results" id="results">
+                    <p>No scraping results yet.</p>
+                </div>
+                <button id="open-dir-btn" class="btn btn-primary">Open Output Directory</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Recipes will be saved to: <span id="output-dir">./recipes</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+/* Simplified Dark Theme Recipe Scraper */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.4;
+    color: #e0e0e0;
+    background-color: #1a1a1a;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 800px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+}
+
+header h1 {
+    color: #d4af37;
+    margin-bottom: 4px;
+    font-size: 24px;
+}
+
+header p {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+/* Modal Styles */
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #333333;
+    border: 2px solid #555;
+    border-radius: 4px;
+    padding: 20px;
+    width: 80%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    color: #ff9999;
+    margin-top: 0;
+    text-align: center;
+}
+
+.modal-content p {
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.modal-buttons .btn {
+    flex: 1;
+    margin: 0 10px;
+}
+
+main {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    padding: 10px;
+    margin-bottom: 10px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #333333;
+    border: 2px solid #555;
+}
+
+h2 {
+    color: #cccccc;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #555;
+    font-size: 18px;
+}
+
+.form-group {
+    margin-bottom: 8px;
+}
+
+/* Flex container for all form groups in config section */
+.config-section .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: bold;
+    color: #e0e0e0;
+    font-size: 15px;
+}
+
+/* Evenly space the buttons */
+.config-section form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.config-section .btn {
+    flex: 1;
+    margin: 8px 0 0 0;
+}
+
+
+/* Flex container for label and input */
+.config-section .form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Make all inputs span full width by default */
+input[type="url"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #555;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    background-color: #444444;
+    color: #ffffff;
+}
+
+/* Special container for numerical fields */
+.config-section .numerical-fields {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.config-section .numerical-field {
+    flex: 1;
+}
+
+
+
+input[type="url"]:focus,
+input[type="number"]:focus {
+    outline: 1px solid #666666;
+    background-color: #555555;
+}
+
+/* Hide spinner controls */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #555;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    margin: 2px;
+    background-color: #333333;
+    color: #e0e0e0;
+}
+
+.btn:active {
+    background-color: #444444;
+    transform: translate(1px, 1px);
+}
+
+.btn-primary {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+.btn-primary:hover {
+    background-color: #3a3a3a;
+}
+
+.btn-success {
+    background-color: #2a3a2a;
+    color: #e0e0e0;
+}
+
+.btn-success:hover {
+    background-color: #3a4a3a;
+}
+
+.btn-danger {
+    background-color: #3a2a2a;
+    color: #e0e0e0;
+}
+
+.btn-danger:hover {
+    background-color: #4a3a3a;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.progress-container {
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background-color: #1a1a1a;
+    border: 1px solid #555;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #3a4a3a;
+    width: 0%;
+    transition: none;
+}
+
+.progress-text {
+    font-size: 13px;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.status-messages {
+    max-height: 80px;
+    overflow-y: auto;
+    padding: 8px;
+    background-color: #1a1a1a;
+    border: 1px solid #555;
+    font-size: 13px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.status-message {
+    padding: 3px 0;
+    border-bottom: 1px solid #333;
+}
+
+.status-message:last-child {
+    border-bottom: none;
+}
+
+.status-message.success {
+    color: #88cc88;
+}
+
+.status-message.error {
+    color: #cc8888;
+}
+
+.status-message.info {
+    color: #8888cc;
+}
+
+.results {
+    padding: 8px;
+    background-color: #1a1a1a;
+    border: 1px solid #555;
+    font-size: 13px;
+    font-family: 'Courier New', Courier, monospace;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 100px;
+    margin-bottom: 10px;
+}
+
+.results p {
+    margin-bottom: 3px;
+}
+
+.results-section .btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 8px;
+    color: #aaaaaa;
+    font-size: 13px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+}
+
+footer span {
+    font-weight: bold;
+    color: #cccccc;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border: 1px solid #555;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555555;
+    border: 1px solid #777777;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666666;
+}
+
+/* Ensure all content fits without scrolling */
+@media (max-width: 768px) {
+    .container {
+        padding: 4px;
+    }
+    
+    main {
+        padding: 8px;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 4px;
+    }
+    
+    header h1 {
+        font-size: 18px;
+    }
+    
+    h2 {
+        font-size: 14px;
+    }
+}

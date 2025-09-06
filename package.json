@@ -1,0 +1,68 @@
+{
+  "name": "recipe-scraper",
+  "version": "1.0.0",
+  "description": "A simple web app to scrape recipes from WordPress.com sites and save them as markdown files",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scraper.js",
+    "gui": "node server.js",
+    "electron": "electron .",
+    "electron-build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "scraper",
+    "recipes",
+    "markdown",
+    "wordpress"
+  ],
+  "author": "Recipe Scraper",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^0.27.2",
+    "blob-polyfill": "^9.0.20240710",
+    "cheerio": "^1.0.0-rc.12",
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1",
+    "node-fetch": "^3.3.2",
+    "open": "^10.2.0",
+    "url": "^0.11.3",
+    "web-streams-polyfill": "^4.2.0"
+  },
+  "devDependencies": {
+    "electron": "^21.4.4",
+    "electron-builder": "^23.6.0"
+  },
+  "build": {
+    "appId": "com.recipescraper.app",
+    "productName": "Recipe Scraper",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "bundleShortVersion": "1.0.0",
+      "bundleVersion": "1.0.0",
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

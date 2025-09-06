@@ -1,0 +1,6 @@
+@echo off
+echo Starting Recipe Scraper GUI...
+echo The application will be available at http://localhost:3002
+echo Opening browser...
+start http://localhost:3002
+node server.js
